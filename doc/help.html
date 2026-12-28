@@ -169,7 +169,7 @@
                             <ul class="nav list-group">
 
                                 <li>
-                                    <a href="#0aee001a01835c83a3277a500ffc9040">获取最新一条闪存内容</a>
+                                    <a href="#0aee001a01835c83a3277a500ffc9040">获取最新一条闪存内容（应用级令牌不可用）</a>
                                 </li>
                                 <li>
                                     <a href="#0c2e0dea2afcbd74d0221f4b82501172">发布闪存评论</a>
@@ -1050,56 +1050,7 @@
                             </div>
                         </p>
 
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
                     </div><div class="api-one">
                         <h3 id="8a7928a8f5366064725d45d43b2f7aa3">修改收藏</h3>
                         <p>
@@ -1375,56 +1326,7 @@
                             </div>
                         </p>
 
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
                     </div><div class="api-one">
                         <h3 id="efb5ebc659592f7adc9d8bdcf63ad9ab">获取网摘数量（Response.Headers(&quot;X-Count&quot;)）</h3>
                         <p>
@@ -3135,56 +3037,7 @@
                             <code class="json hljs">&quot;sample string 1&quot;</code>
                             </pre>
                         </div>
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
                     </div><div class="api-one">
                         <h3 id="8130e65c7e57b5e59e8d8ef4fa7b5949">发布新闻评论</h3>
                         <p>
@@ -3272,7 +3125,7 @@
                             <tbody>
                                 <tr>
                                     <td>newsId</td>
-                                    <td>string</td>
+                                    <td>number</td>
                                     <td>是</td>
                                     <td>新闻id</td>
                                     <td></td>
@@ -3448,60 +3301,11 @@
                             </div>
                         </p>
 
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
                     </div><h1 id="t_api_doc">Statuses</h1>
 
                     <div class="api-one">
-                        <h3 id="0aee001a01835c83a3277a500ffc9040">获取最新一条闪存内容</h3>
+                        <h3 id="0aee001a01835c83a3277a500ffc9040">获取最新一条闪存内容（应用级令牌不可用）</h3>
                         <p>
                             <a target="_blank" href="http://apizza.cc/console/project/932c185c44afdc5d5dcbba2f21ecadb8/browse?api=0aee001a01835c83a3277a500ffc9040" class="label label-warning">在线测试</a>
                             <a target="_blank" href="http://apizza.cc/console/project/932c185c44afdc5d5dcbba2f21ecadb8/browse?api=0aee001a01835c83a3277a500ffc9040" class="label label-warning">在线浏览</a>
@@ -3520,56 +3324,7 @@
                             </div>
                         </p>
 
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。实测应用级令牌调用返回 HTTP 403 ProblemDetails <code>Forbidden</code>；需用户级令牌复测，返回字段以服务端为准。</p>
                     </div><div class="api-one">
                         <h3 id="0c2e0dea2afcbd74d0221f4b82501172">发布闪存评论</h3>
                         <p>
@@ -3646,56 +3401,7 @@
                             </div>
                         </p>
 
-                        <table class="table table-hover" style="margin-top: 7px;">
-                            <colgroup>
-                                <col class="col-xs-4">
-                                <col class="col-xs-8">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                                    <th>描述</th>
-                                    <th>类型</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Version</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Content</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>StatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>ReasonPhrase</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>Headers</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>RequestMessage</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                                <tr>
-                                    <td>IsSuccessStatusCode</td>
-                                    <td></td>
-                                    <th>string</th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。</p>
                     </div><div class="api-one">
                         <h3 id="2c8845cc5a01c21624705bf1dac1b0ed">删除闪存</h3>
                         <p>
@@ -3744,56 +3450,7 @@
                 </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。</p>
             </div><div class="api-one">
                 <h3 id="49fc7d0311c1bbf54a3fd27435acd0f5">获取闪存评论</h3>
                 <p>
@@ -3802,7 +3459,7 @@
                 </p>
                 <p>请求方式：GET</p>
                 <p>
-                    请求地址：https://api.cnblogs.com/api/statuses/{statusId}/comments
+                    请求地址：https://api.cnblogs.com/api/statuses/{statusId}/comments?pageIndex={pageIndex}&amp;pageSize={pageSize}
                 </p>
 
 
@@ -3831,6 +3488,20 @@
                             <td>闪存编号</td>
                             <td></td>
                         </tr>
+                        <tr>
+                            <td>pageIndex</td>
+                            <td>number</td>
+                            <td>否</td>
+                            <td>页码</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>pageSize</td>
+                            <td>number</td>
+                            <td>否</td>
+                            <td>页容量</td>
+                            <td>10</td>
+                        </tr>
                     </tbody>
                 </table>
                 <p>详细说明：</p>
@@ -3840,6 +3511,7 @@
                     </div>
                 </p>
 
+                <p>所需令牌：应用级令牌可用（实测 200）。线上实测字段为 PascalCase，无评论返回 <code>[]</code>；实测响应未包含 <code>Floor</code>、<code>ReplyTo</code>、<code>ParentCommentId</code> 字段。</p>
                 <table class="table table-hover" style="margin-top: 7px;">
                     <colgroup>
                         <col class="col-xs-4">
@@ -3854,38 +3526,48 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
+                            <td>Id</td>
+                            <td>评论编号</td>
+                            <th>number</th>
                         </tr>
                         <tr>
                             <td>Content</td>
-                            <td></td>
+                            <td>评论内容</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>StatusCode</td>
-                            <td></td>
+                            <td>DateAdded</td>
+                            <td>添加时间</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
+                            <td>StatusId</td>
+                            <td>闪存编号</td>
+                            <th>number</th>
+                        </tr>
+                        <tr>
+                            <td>UserAlias</td>
+                            <td>用户别名</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>Headers</td>
-                            <td></td>
+                            <td>UserDisplayName</td>
+                            <td>用户显示名称</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
+                            <td>UserIconUrl</td>
+                            <td>用户头像地址</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
+                            <td>UserId</td>
+                            <td>用户编号</td>
+                            <th>number</th>
+                        </tr>
+                        <tr>
+                            <td>UserGuid</td>
+                            <td>用户 Guid</td>
                             <th>string</th>
                         </tr>
                     </tbody>
@@ -3937,7 +3619,7 @@
                         </tr>
                         <tr>
                             <td>IsPrivate</td>
-                            <td>string</td>
+                            <td>boolean</td>
                             <td>是</td>
                             <td>是否私有</td>
                             <td></td>
@@ -3959,56 +3641,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；以上返回示例仅为请求体示例，实际返回结构以服务端为准。</p>
             </div><div class="api-one">
                 <h3 id="9e81141c5b8110a4e2084b6edaa8ea4d">删除闪存评论</h3>
                 <p>
@@ -4062,56 +3695,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。</p>
             </div><div class="api-one">
                 <h3 id="b9bce6bbe11cea936ab53d20b0ae7c66">根据类型获取闪存列表</h3>
                 <p>
@@ -4146,29 +3730,29 @@
                             <td>type</td>
                             <td>string</td>
                             <td>是</td>
-                            <td>类型</td>
+                            <td>列表类型：<code>all</code>（全部）、<code>my</code>（我的）、<code>following</code>（关注）</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>pageIndex</td>
-                            <td>string</td>
+                            <td>number</td>
                             <td>是</td>
                             <td>页码</td>
-                            <td></td>
+                            <td>1</td>
                         </tr>
                         <tr>
                             <td>pageSize</td>
-                            <td>string</td>
+                            <td>number</td>
                             <td>是</td>
                             <td>页容量</td>
-                            <td></td>
+                            <td>10</td>
                         </tr>
                         <tr>
                             <td>tag</td>
                             <td>string</td>
-                            <td>是</td>
-                            <td>标签</td>
-                            <td></td>
+                            <td>否</td>
+                            <td>标签，不传则不过滤</td>
+                            <td>Swift</td>
                         </tr>
                     </tbody>
                 </table>
@@ -4179,6 +3763,7 @@
                     </div>
                 </p>
 
+                <p>所需令牌：应用级令牌可访问 <code>@all</code>；<code>@my</code>、<code>@following</code> 实测应用级令牌下返回 HTTP 500 ProblemDetails，需用户级令牌后复测。响应无 <code>total</code>；<code>tag</code> 过滤生效，不存在的标签返回 <code>[]</code>；实测 <code>pageIndex</code> 越界时返回最后一页内容（重复），翻页需注意去重。线上字段为 PascalCase，<code>Content</code> 为纯文本（可能包含 HTML 链接）。</p>
                 <table class="table table-hover" style="margin-top: 7px;">
                     <colgroup>
                         <col class="col-xs-4">
@@ -4193,38 +3778,68 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
+                            <td>Id</td>
+                            <td>闪存编号</td>
+                            <th>number</th>
                         </tr>
                         <tr>
                             <td>Content</td>
-                            <td></td>
+                            <td>内容（纯文本，可能包含 HTML 链接）</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>StatusCode</td>
-                            <td></td>
+                            <td>IsPrivate</td>
+                            <td>是否私有</td>
+                            <th>boolean</th>
+                        </tr>
+                        <tr>
+                            <td>IsLucky</td>
+                            <td>是否幸运闪存</td>
+                            <th>boolean</th>
+                        </tr>
+                        <tr>
+                            <td>CommentCount</td>
+                            <td>评论数</td>
+                            <th>number</th>
+                        </tr>
+                        <tr>
+                            <td>DateAdded</td>
+                            <td>发布时间</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
+                            <td>UserAlias</td>
+                            <td>用户别名</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>Headers</td>
-                            <td></td>
+                            <td>UserDisplayName</td>
+                            <td>用户显示名称</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
+                            <td>UserIconUrl</td>
+                            <td>用户头像地址</td>
                             <th>string</th>
                         </tr>
                         <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
+                            <td>UserId</td>
+                            <td>用户编号</td>
+                            <th>number</th>
+                        </tr>
+                        <tr>
+                            <td>UserGuid</td>
+                            <td>用户 Guid</td>
+                            <th>string</th>
+                        </tr>
+                        <tr>
+                            <td>SendFrom</td>
+                            <td>发布来源</td>
+                            <th>number</th>
+                        </tr>
+                        <tr>
+                            <td>Icons</td>
+                            <td>图标</td>
                             <th>string</th>
                         </tr>
                     </tbody>
@@ -4275,56 +3890,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>所需令牌：<strong>用户级令牌</strong>（<code>authorization_code</code>）。实测应用级令牌调用返回 HTTP 403 ProblemDetails <code>Forbidden</code>；需用户级令牌复测，返回字段以服务端为准。</p>
             </div><h1 id="t_api_doc">Question</h1>
 
             <div class="api-one">
@@ -4412,56 +3978,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="1d07cbf2f2b562aafca61e4ef4f75f4c">评论</h3>
                 <p>
@@ -4560,56 +4077,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="1fb8cd7312c2da64d67105233b67a7da">获取单个回答的评论列表</h3>
                 <p>
@@ -4656,56 +4124,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="25b500f44533a091f81666d4c56c6118">判断用户是否回答过某个问题</h3>
                 <p>
@@ -4759,56 +4178,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="404cde1f1adff845b1b563bb2307ba95">删除回答</h3>
                 <p>
@@ -4862,56 +4232,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="4331db1976ebf23246d4004adc705646">修改回答</h3>
                 <p>
@@ -4994,56 +4315,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="4d3905f4d570185823e632fc844b4cdd">根据类型获取问题列表</h3>
                 <p>
@@ -5111,56 +4383,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="5613c723546c051e20123031e91f5dcd">获取单个问题对应的回答列表</h3>
                 <p>
@@ -5207,56 +4430,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="5aec8a68bba45b91680c41cdc4f51b4b">修改问题</h3>
                 <p>
@@ -5359,56 +4533,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="6ac63ca0122320e77f834d4592a6d963">删除评论</h3>
                 <p>
@@ -5469,56 +4594,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="8cd44e2194db043911fb68cb4a8af5c7">回答</h3>
                 <p>
@@ -5609,56 +4685,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="9b08f5b2a9b44d12c9d2433c82e77c00">更新评论</h3>
                 <p>
@@ -5749,56 +4776,7 @@
 }</code>
                             </pre>
                 </div>
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="c48de9847900599e4337ec9ff794cf5b">获取首页问题列表</h3>
                 <p>
@@ -5852,56 +4830,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="e3a1ccc1699c140469101fac93fb2142">删除问题</h3>
                 <p>
@@ -5948,56 +4877,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><div class="api-one">
                 <h3 id="e7c12b4354778f55a90cadfc35bd1d31">获取单个问题的详情</h3>
                 <p>
@@ -6044,56 +4924,7 @@
                     </div>
                 </p>
 
-                <table class="table table-hover" style="margin-top: 7px;">
-                    <colgroup>
-                        <col class="col-xs-4">
-                        <col class="col-xs-8">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th style="padding-left: 0px;"><span class="label label-success">Body参数名</span></th>
-                            <th>描述</th>
-                            <th>类型</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Version</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Content</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>StatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>ReasonPhrase</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>Headers</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>RequestMessage</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                        <tr>
-                            <td>IsSuccessStatusCode</td>
-                            <td></td>
-                            <th>string</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <p>返回参数说明：原文档中的 Version/Content/StatusCode/... 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。</p>
             </div><h1 id="t_api_doc">Edu</h1>
 
             <div class="api-one">

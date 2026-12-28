@@ -1,4 +1,4 @@
-## 获取最新一条闪存内容
+## 获取最新一条闪存内容（应用级令牌不可用）
 
 请求地址：
 `GET https://api.cnblogs.com/api/statuses/recent`

@@ -255,16 +255,8 @@ DELETE https://api.cnblogs.com/api/Bookmarks?url={url}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 修改收藏
 ```
 PATCH https://api.cnblogs.com/api/bookmarks/{id}
@@ -414,16 +406,8 @@ DELETE https://api.cnblogs.com/api/bookmarks/{id}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 获取网摘数量（Response.Headers(&quot;X-Count&quot;)）
 ```
 HEAD https://api.cnblogs.com/api/Bookmarks
@@ -1377,16 +1361,8 @@ PATCH https://api.cnblogs.com/api/newscomments/{id}
 "sample string 1"
 ```
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 发布新闻评论
 ```
 POST https://api.cnblogs.com/api/news/{newsId}/comments
@@ -1420,7 +1396,7 @@ GET https://api.cnblogs.com/api/news/{newsId}/comments
     
 |参数名|类型|必需|描述|示例|
 |---------|-------|-------------|-------|---|
-|`newsId`|string|1|新闻id||
+|`newsId`|number|1|新闻id||
 |`pageIndex`|number|1|页码||
 |`pageSize`|number|1|页容量||
 
@@ -1492,49 +1468,29 @@ DELETE https://api.cnblogs.com/api/newscomments/{id}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 ## Statuses
 
-    
-#### 获取最新一条闪存内容
+> 以下闪存接口说明基于 2026-12-28 应用级令牌实测整理，具体以服务端为准。
+
+#### 获取最新一条闪存内容（应用级令牌不可用）
 ```
 GET https://api.cnblogs.com/api/statuses/recent
 ```
 
-
-
-
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">获取最新一条闪存内容</span>
 
+所需令牌：**用户级令牌**（`authorization_code`）。实测应用级令牌调用返回 HTTP 403 ProblemDetails `Forbidden`；需用户级令牌复测，返回字段以服务端为准。
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 应用级令牌下无法获取该接口响应，返回字段待使用用户级令牌复测确认。
+
 #### 发布闪存评论
 ```
 POST https://api.cnblogs.com/api/statuses/{statusId}/comments
 ```
-
-
 
 >Body
 
@@ -1553,27 +1509,13 @@ POST https://api.cnblogs.com/api/statuses/{statusId}/comments
 |`Content`|string|1|内容||
 
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">发布闪存评论</span>
 
+所需令牌：**用户级令牌**（`authorization_code`）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。
 
-> 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
 #### 删除闪存
 ```
 DELETE https://api.cnblogs.com/api/statuses/{id}
 ```
-
-
 
 >Body
 
@@ -1585,24 +1527,12 @@ DELETE https://api.cnblogs.com/api/statuses/{id}
 |`id`|string|1|闪存编号||
 
 > 详细说明
-    
-<p style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">删除闪存</p><div><br></div>
 
+所需令牌：**用户级令牌**（`authorization_code`）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。
 
-> 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
 #### 获取闪存评论
 ```
-GET https://api.cnblogs.com/api/statuses/{statusId}/comments
+GET https://api.cnblogs.com/api/statuses/{statusId}/comments?pageIndex={pageIndex}&amp;pageSize={pageSize}
 ```
 
 >Query
@@ -1610,31 +1540,48 @@ GET https://api.cnblogs.com/api/statuses/{statusId}/comments
 |参数名|类型|必需|描述|示例|
 |---------|-------|-------------|-------|---|
 |`statusId`|string|1|闪存编号||
-
-
+|`pageIndex`|number|0|页码|1|
+|`pageSize`|number|0|页容量|10|
 
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">获取闪存评论</span>
 
+所需令牌：应用级令牌可用（实测 200）。线上实测字段为 PascalCase，无评论返回 `[]`；实测响应未包含 `Floor`、`ReplyTo`、`ParentCommentId` 字段。
 
+> 返回示例
+
+```json
+[
+  {
+    "Id": 3590794,
+    "Content": "好的干植物",
+    "DateAdded": "2026-12-28T15:51:28.03",
+    "StatusId": 3633466,
+    "UserAlias": "2358001",
+    "UserDisplayName": "哈哈哈哈8",
+    "UserIconUrl": "https://pic.cnblogs.com/face/2358001/20251111154552.png",
+    "UserId": 2358001,
+    "UserGuid": "54add2d2-…"
+  }
+]
+```
 > 返回参数
     
 |参数名|类型|描述|
 |--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+|`Id`|number|评论编号|
+|`Content`|string|评论内容|
+|`DateAdded`|string|添加时间|
+|`StatusId`|number|闪存编号|
+|`UserAlias`|string|用户别名|
+|`UserDisplayName`|string|用户显示名称|
+|`UserIconUrl`|string|用户头像地址|
+|`UserId`|number|用户编号|
+|`UserGuid`|string|用户 Guid|
+
 #### 发布闪存
 ```
 POST https://api.cnblogs.com/api/statuses
 ```
-
-
 
 >Body
 
@@ -1647,13 +1594,13 @@ POST https://api.cnblogs.com/api/statuses
 |参数名|类型|必需|描述|示例|
 |---------|-------|-------------|-------|--|
 |`Content`|string|1|内容||
-|`IsPrivate`|string|1|是否私有||
+|`IsPrivate`|boolean|1|是否私有||
 
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">发布闪存</span>
 
-> 返回示例
+所需令牌：**用户级令牌**（`authorization_code`）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）。
+
+> 返回示例（待确认）
 
 ```json
 {
@@ -1665,22 +1612,13 @@ POST https://api.cnblogs.com/api/statuses
 }
 ```
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 写接口需用户级令牌，本轮未验证；以上返回示例仅为请求体示例，实际返回结构以服务端为准。
+
 #### 删除闪存评论
 ```
 DELETE https://api.cnblogs.com/api/statuses/{statusId}/comments/{id}
 ```
-
-
 
 >Body
 
@@ -1689,25 +1627,13 @@ DELETE https://api.cnblogs.com/api/statuses/{statusId}/comments/{id}
 ```
 |参数名|类型|必需|描述|示例|
 |---------|-------|-------------|-------|--|
-|`statusId`|string|1|||
-|`id`|string|1|||
+|`statusId`|string|1|闪存编号||
+|`id`|string|1|评论编号||
 
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">删除闪存评论</span>
 
+所需令牌：**用户级令牌**（`authorization_code`）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）；返回结构以服务端实际响应为准。
 
-> 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
 #### 根据类型获取闪存列表
 ```
 GET https://api.cnblogs.com/api/statuses/@{type}?pageIndex={pageIndex}&amp;pageSize={pageSize}&amp;tag={tag}
@@ -1717,29 +1643,54 @@ GET https://api.cnblogs.com/api/statuses/@{type}?pageIndex={pageIndex}&amp;pageS
     
 |参数名|类型|必需|描述|示例|
 |---------|-------|-------------|-------|---|
-|`type`|string|1|类型||
-|`pageIndex`|string|1|页码||
-|`pageSize`|string|1|页容量||
-|`tag`|string|1|标签||
-
-
+|`type`|string|1|列表类型：`all`（全部）、`my`（我的）、`following`（关注）|all|
+|`pageIndex`|number|1|页码|1|
+|`pageSize`|number|1|页容量|10|
+|`tag`|string|0|标签，不传则不过滤|Swift|
 
 > 详细说明
-    
-<span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">根据类型获取闪存列表</span>
 
+所需令牌：应用级令牌可访问 `@all`；`@my`、`@following` 实测应用级令牌下返回 HTTP 500 ProblemDetails，需用户级令牌后复测。响应无 `total`；`tag` 过滤生效，不存在的标签返回 `[]`；实测 `pageIndex` 越界时返回最后一页内容（重复），翻页需注意去重。线上字段为 PascalCase，`Content` 为纯文本（可能包含 HTML 链接）。
 
+> 返回示例
+
+```json
+[
+  {
+    "Id": 3633466,
+    "Content": "告诉你了，工作的时候称职务",
+    "IsPrivate": false,
+    "IsLucky": false,
+    "CommentCount": 0,
+    "DateAdded": "2026-12-28T15:50:35.663",
+    "UserAlias": "CSE-kun",
+    "UserDisplayName": "干饭啦",
+    "UserIconUrl": "https://pic.cnblogs.com/face/2199737/20201220131903.png",
+    "UserId": 2199737,
+    "UserGuid": "c7c3d5d2-…",
+    "SendFrom": 6,
+    "Icons": ""
+  }
+]
+```
 > 返回参数
     
 |参数名|类型|描述|
 |--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+|`Id`|number|闪存编号|
+|`Content`|string|内容（纯文本，可能包含 HTML 链接）|
+|`IsPrivate`|boolean|是否私有|
+|`IsLucky`|boolean|是否幸运闪存|
+|`CommentCount`|number|评论数|
+|`DateAdded`|string|发布时间|
+|`UserAlias`|string|用户别名|
+|`UserDisplayName`|string|用户显示名称|
+|`UserIconUrl`|string|用户头像地址|
+|`UserId`|number|用户编号|
+|`UserGuid`|string|用户 Guid|
+|`SendFrom`|number|发布来源|
+|`Icons`|string|图标|
+
 #### 根据Id获取闪存
 ```
 GET https://api.cnblogs.com/api/statuses/{id}
@@ -1751,24 +1702,14 @@ GET https://api.cnblogs.com/api/statuses/{id}
 |---------|-------|-------------|-------|---|
 |`id`|string|1|闪存编号||
 
-
-
 > 详细说明
-    
-<p>根据Id获取闪存</p>
 
+所需令牌：**用户级令牌**（`authorization_code`）。实测应用级令牌调用返回 HTTP 403 ProblemDetails `Forbidden`；需用户级令牌复测，返回字段以服务端为准。
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 应用级令牌下无法获取该接口响应，返回字段待使用用户级令牌复测确认。
+
 ## Question
 
     
@@ -1804,16 +1745,8 @@ POST https://api.cnblogs.com/api/questions
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 评论
 ```
 POST https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/comments?loginName={XXX}
@@ -1855,16 +1788,8 @@ POST https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/comme
 }
 ```
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 获取单个回答的评论列表
 ```
 GET https://api.cnblogs.com/api/questions/answers/{answerId}/comments
@@ -1884,16 +1809,8 @@ GET https://api.cnblogs.com/api/questions/answers/{answerId}/comments
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 判断用户是否回答过某个问题
 ```
 HEAD https://api.cnblogs.com/api/questions/{questionId}?userId={userId}
@@ -1914,16 +1831,8 @@ HEAD https://api.cnblogs.com/api/questions/{questionId}?userId={userId}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 删除回答
 ```
 DELETE https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}
@@ -1947,16 +1856,8 @@ DELETE https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 修改回答
 ```
 PATCH https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}
@@ -1993,16 +1894,8 @@ PATCH https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}
 }
 ```
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 根据类型获取问题列表
 ```
 GET https://api.cnblogs.com/api/questions/@{type}?pageIndex={pageIndex}&amp;pageSize={pageSize}&amp;spaceUserId={spaceUserId}
@@ -2025,16 +1918,8 @@ GET https://api.cnblogs.com/api/questions/@{type}?pageIndex={pageIndex}&amp;page
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 获取单个问题对应的回答列表
 ```
 GET https://api.cnblogs.com/api/questions/{questionId}/answers
@@ -2054,16 +1939,8 @@ GET https://api.cnblogs.com/api/questions/{questionId}/answers
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 修改问题
 ```
 PATCH https://api.cnblogs.com/api/questions/{questionId}
@@ -2097,16 +1974,8 @@ PATCH https://api.cnblogs.com/api/questions/{questionId}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 删除评论
 ```
 DELETE https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/comments/{commentId}
@@ -2131,16 +2000,8 @@ DELETE https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/com
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 回答
 ```
 POST https://api.cnblogs.com/api/questions/{questionId}/answers?loginName={&quot;XXX&quot;}
@@ -2171,16 +2032,8 @@ POST https://api.cnblogs.com/api/questions/{questionId}/answers?loginName={&quot
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 更新评论
 ```
 PATCH https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/comments/{commentId}
@@ -2220,16 +2073,8 @@ PATCH https://api.cnblogs.com/api/questions/{questionId}/answers/{answerId}/comm
 }
 ```
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 获取首页问题列表
 ```
 GET https://api.cnblogs.com/api/questions/@sitehome?pageIndex={pageIndex}&amp;pageSize={pageSize}
@@ -2250,16 +2095,8 @@ GET https://api.cnblogs.com/api/questions/@sitehome?pageIndex={pageIndex}&amp;pa
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 删除问题
 ```
 DELETE https://api.cnblogs.com/api/questions/{questionId}
@@ -2282,16 +2119,8 @@ DELETE https://api.cnblogs.com/api/questions/{questionId}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 #### 获取单个问题的详情
 ```
 GET https://api.cnblogs.com/api/questions/{questionId}
@@ -2311,16 +2140,8 @@ GET https://api.cnblogs.com/api/questions/{questionId}
 
 
 > 返回参数
-    
-|参数名|类型|描述|
-|--|--|--|
-|`Version`|string||
-|`Content`|string||
-|`StatusCode`|string||
-|`ReasonPhrase`|string||
-|`Headers`|string||
-|`RequestMessage`|string||
-|`IsSuccessStatusCode`|string||
+
+> 说明：原文档中的 `Version/Content/StatusCode/...` 为 HttpResponseMessage 包装字段，与实际响应不符；该接口返回结构以服务端实际响应为准（待补充实测字段）。
 ## Edu
 
     

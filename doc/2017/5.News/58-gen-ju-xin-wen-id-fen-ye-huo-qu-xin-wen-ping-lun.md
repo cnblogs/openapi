@@ -17,7 +17,7 @@
 
 |参数名|类型|必须|描述|示例 e.g.|
 |:---:|:---:|:---:|:---:|:---:|
-|newsId|string|是|新闻id||
+|newsId|number|是|新闻id||
 |pageIndex|number|是|页码||
 |pageSize|number|是|页容量||
 
