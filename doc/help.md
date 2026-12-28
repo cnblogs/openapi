@@ -738,6 +738,61 @@ GET https://api.cnblogs.com/api/blogposts/@sitehome?pageIndex={pageIndex}&amp;pa
 |`ViewCount`|number|浏览次数|
 |`CommentCount`|number|评论次数|
 |`DiggCount`|number|点击次数|
+## BlogPostsV2
+
+> v2 博文接口返回字段为 camelCase（旧版 v1 为 PascalCase）。以下基于 2026-12-28 应用级令牌实测，具体以服务端为准。详细说明见 `doc/2017/3.Blog/38-v2-bo-wen-jie-kou.md`。
+
+#### 分页获取首页/频道博文列表
+```
+GET https://api.cnblogs.com/api/blog/v2/blogposts/aggsites/{aggSite}?pageIndex={pageIndex}&amp;pageSize={pageSize}
+```
+
+>Query
+    
+|参数名|类型|必需|描述|示例|
+|---------|-------|-------------|-------|---|
+|`aggSite`|string|1|频道名：`sitehome`（首页）、`headline`（编辑推荐）、`mostread`（阅读排行）、`mostliked`（推荐排行）|sitehome|
+|`pageIndex`|number|1|页码|1|
+|`pageSize`|number|1|页容量|10|
+
+> 详细说明
+
+应用级令牌可用（`sitehome`、`headline` 实测 200）；`mostread`、`mostliked` 实测应用级令牌下返回 500 ProblemDetails。响应无 `total`，`sitehome` 越界 `pageIndex` 返回 `[]`。`sitehome` 字段：`id,title,url,description,viewCount,diggCount,commentCount,author,blogId,blogUrl,blogApp,avatar,postType,postConfig,dateAdded,dateUpdated,entryName,tags`（`blogApp` 可能为 `null`，可从 `blogUrl` 推导）；`headline` 仅返回 `title,url,blogId,postId,dateAdded`。
+
+#### 根据博文URL获取博文详情
+```
+GET https://api.cnblogs.com/api/blog/v2/blogposts/url/{urlencoded}?includeTags=true&amp;includeCategories=true
+```
+
+>Query
+    
+|参数名|类型|必需|描述|示例|
+|---------|-------|-------------|-------|---|
+|`urlencoded`|string|1|博文完整 URL，需 URL 编码后放在路径中|https%3A%2F%2Fwww.cnblogs.com%2Fyinjia%2Fp%2F24046717|
+|`includeTags`|boolean|0|是否包含标签|true|
+|`includeCategories`|boolean|0|是否包含分类|true|
+
+> 详细说明
+
+应用级令牌可用。返回字段：`id,title,url,description,viewCount,diggCount,commentCount,author,avatar,blogId,blogApp,dateAdded,dateUpdated,body,tags,categories`。`body` 为 HTML；`tags`/`categories` 为字符串数组；`dateAdded` 常为 `0001-01-01T00:00:00`（视为缺失），真实时间在 `dateUpdated`。
+
+#### 分页获取我的博文列表
+```
+GET https://api.cnblogs.com/api/blog/v2/blogposts?pageIndex={pageIndex}&amp;pageSize={pageSize}
+```
+
+>Query
+    
+|参数名|类型|必需|描述|示例|
+|---------|-------|-------------|-------|---|
+|`pageIndex`|number|0|页码|1|
+|`pageSize`|number|0|页容量|10|
+
+> 详细说明
+
+需**用户级令牌**（`authorization_code`）；应用级令牌实测返回 403 ProblemDetails `Forbidden`。返回字段以服务端实际响应为准，可参考示例工程 `samples/clients/csharp/SampleWebApp` 的 `BlogPost` 模型。
+
+> 旧版精华接口 `GET /api/blogposts/@picked` 实测应用级令牌下返回 HTTP 200 但响应体为空，建议使用 v2 `aggsites/sitehome` 或 `aggsites/headline`。
 ## BlogPostComments
 
     
@@ -1377,22 +1432,24 @@ GET https://api.cnblogs.com/api/news/{newsId}/comments
 
 > 返回示例
 
+> 线上实测字段为 PascalCase（如 `CommentID`、`CommentContent`）；旧文档中的 camelCase 字段名为历史写法，服务端同时兼容旧字段命名，客户端解析时建议两者兼容。无评论或不存在的新闻返回 `[]`。
+
 ```json
 [
     {
-        "commentID": 287365,
-        "contentID": 528922,
-        "commentContent": "单纯想象一下就觉得很疯狂啊。",
-        "userGuid": "e14bccfd-3ed8-df11-ac81-842b2b196315",
-        "userId": 168112,
-        "userName": "Firen",
-        "faceUrl": "https://pic.cnblogs.com/face/168112/20151104135814.png",
-        "floor": 1,
-        "dateAdded": "2015-09-11T17:02:49.653",
-        "agreeCount": 0,
-        "antiCount": 0,
-        "parentCommentID": 0,
-        "parentComment": null
+        "CommentID": 600439,
+        "ContentID": 848575,
+        "CommentContent": "东子 vs 库克小跟班：我两都是兄的",
+        "UserGuid": "5a780d17-…",
+        "UserId": 548191,
+        "UserName": "南風未起",
+        "FaceUrl": "https://pic.cnblogs.com/face/548191/20260225113143.png",
+        "Floor": 1,
+        "DateAdded": "2026-12-28T14:19:49.967",
+        "AgreeCount": 0,
+        "AntiCount": 0,
+        "ParentCommentID": 0,
+        "ParentComment": null
     }
 ]
 ```
@@ -1400,19 +1457,19 @@ GET https://api.cnblogs.com/api/news/{newsId}/comments
     
 |参数名|类型|描述|
 |--|--|--|
-|`commentID`|number|评论编号|
-|`contentID`|number|内容编号|
-|`commentContent`|string|评论内容|
-|`userGuid`|string|用户编号|
-|`userId`|number|用户编号|
-|`userName`|string|用户名|
-|`faceUrl`|string|头像地址|
-|`floor`|number||
-|`dateAdded`|string|添加时间|
-|`agreeCount`|number|赞同人数|
-|`antiCount`|number|反对人数|
-|`parentCommentID`|number||
-|`parentComment`|string||
+|`CommentID`|number|评论编号|
+|`ContentID`|number|内容编号|
+|`CommentContent`|string|评论内容|
+|`UserGuid`|string|用户编号|
+|`UserId`|number|用户编号|
+|`UserName`|string|用户名|
+|`FaceUrl`|string|头像地址|
+|`Floor`|number|楼层|
+|`DateAdded`|string|添加时间|
+|`AgreeCount`|number|赞同人数|
+|`AntiCount`|number|反对人数|
+|`ParentCommentID`|number|父评论编号|
+|`ParentComment`|string|父评论|
 #### 删除新闻评论
 ```
 DELETE https://api.cnblogs.com/api/newscomments/{id}
@@ -4093,7 +4150,7 @@ GET https://api.cnblogs.com/api/edu/schoolclass/{schoolClassId}
     
 #### 找找看
 ```
-GET https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;pageIndex={pageIndex}&amp;startDate={startDate}&amp;endDate={endDate}&amp;viewTimesAtLeast={viewTimesAtLeast}
+GET https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;pageIndex={pageIndex}&amp;startDate={startDate}&amp;endDate={endDate}&amp;viewTimesAtLeast={viewTimesAtLeast}&amp;includeAvatar={includeAvatar}
 ```
 
 >Query
@@ -4106,6 +4163,9 @@ GET https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;
 |`startDate`|date|1|开始时间,如果不提供日期,则显示所有搜索结果日期格式: 2015-09-09|2015-09-09|
 |`endDate`|date|1|结束日期,如果不提供日期,则截止到当前日期日期格式: 2015-09-09|2015-09-09|
 |`viewTimesAtLeast`|string|1|搜索浏览次数在此以上的内容|10|
+|`includeAvatar`|boolean|0|是否返回作者头像，`true` 时返回头像地址，`false` 或不传时头像字段为 `null`|true|
+
+> 说明：接口不支持/忽略 `pageSize`，响应无 `total`；各分类各页条数可能不稳定，翻页以返回数组是否为空判断。实测无结果返回 `[]`，`Uri` 末尾可能带空格；头像字段实测为 `Avatar`（不是 `AvatarUrl`）。
 
 
 
@@ -4156,4 +4216,5 @@ GET https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;
 |`ViewTimes`|number|浏览次数|
 |`CommentTimes`|number|评论次数|
 |`Uri`|string|页面链接|
-|`Id`|string||
+|`Id`|string|内容id（字符串）|
+|`Avatar`|string|作者头像地址（`includeAvatar=true` 时有值，否则为 `null`）|

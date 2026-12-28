@@ -103,6 +103,17 @@
                                 <li>
                                     <a href="#f43d9ab1131d310b7146a05510f80d7b">分页获取网站首页博文列表</a>
                                 </li>
+                            </ul><span>BlogPostsV2</span>
+                            <ul class="nav list-group">
+                                <li>
+                                    <a href="#v2-blogposts-aggsites">分页获取首页/频道博文列表</a>
+                                </li>
+                                <li>
+                                    <a href="#v2-blogposts-url">根据博文URL获取博文详情</a>
+                                </li>
+                                <li>
+                                    <a href="#v2-blogposts-my">分页获取我的博文列表</a>
+                                </li>
                             </ul><span>BlogPostComments</span>
                             <ul class="nav list-group">
 
@@ -1954,6 +1965,99 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div><h1 id="t_api_doc">BlogPostsV2</h1>
+
+                    <div class="api-one">
+                        <p>v2 博文接口返回字段为 camelCase（旧版 v1 为 PascalCase）。以下基于 2026-12-28 应用级令牌实测，具体以服务端为准。详细说明见 <code>doc/2017/3.Blog/38-v2-bo-wen-jie-kou.md</code>。</p>
+                    </div>
+                    <div class="api-one">
+                        <h3 id="v2-blogposts-aggsites">分页获取首页/频道博文列表</h3>
+                        <p>请求方式：GET</p>
+                        <p>请求地址：https://api.cnblogs.com/api/blog/v2/blogposts/aggsites/{aggSite}?pageIndex={pageIndex}&amp;pageSize={pageSize}</p>
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><span class="label label-success">Query参数名</span></th>
+                                    <th>类型</th>
+                                    <th>必需</th>
+                                    <th>描述</th>
+                                    <th>示例 e.g.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>aggSite</td>
+                                    <td>string</td>
+                                    <td>是</td>
+                                    <td>频道名：<code>sitehome</code>（首页）、<code>headline</code>（编辑推荐）、<code>mostread</code>（阅读排行）、<code>mostliked</code>（推荐排行）</td>
+                                    <td>sitehome</td>
+                                </tr>
+                                <tr>
+                                    <td>pageIndex</td>
+                                    <td>number</td>
+                                    <td>是</td>
+                                    <td>页码</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>pageSize</td>
+                                    <td>number</td>
+                                    <td>是</td>
+                                    <td>页容量</td>
+                                    <td>10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>详细说明：</p>
+                        <p>应用级令牌可用（<code>sitehome</code>、<code>headline</code> 实测 200）；<code>mostread</code>、<code>mostliked</code> 实测应用级令牌下返回 500 ProblemDetails。响应无 <code>total</code>，<code>sitehome</code> 越界 <code>pageIndex</code> 返回 <code>[]</code>。<code>sitehome</code> 字段：<code>id,title,url,description,viewCount,diggCount,commentCount,author,blogId,blogUrl,blogApp,avatar,postType,postConfig,dateAdded,dateUpdated,entryName,tags</code>（<code>blogApp</code> 可能为 <code>null</code>，可从 <code>blogUrl</code> 推导）；<code>headline</code> 仅返回 <code>title,url,blogId,postId,dateAdded</code>。</p>
+                    </div>
+                    <div class="api-one">
+                        <h3 id="v2-blogposts-url">根据博文URL获取博文详情</h3>
+                        <p>请求方式：GET</p>
+                        <p>请求地址：https://api.cnblogs.com/api/blog/v2/blogposts/url/{urlencoded}?includeTags=true&amp;includeCategories=true</p>
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><span class="label label-success">Query参数名</span></th>
+                                    <th>类型</th>
+                                    <th>必需</th>
+                                    <th>描述</th>
+                                    <th>示例 e.g.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>urlencoded</td>
+                                    <td>string</td>
+                                    <td>是</td>
+                                    <td>博文完整 URL，需 URL 编码后放在路径中</td>
+                                    <td>https%3A%2F%2Fwww.cnblogs.com%2Fyinjia%2Fp%2F24046717</td>
+                                </tr>
+                                <tr>
+                                    <td>includeTags</td>
+                                    <td>boolean</td>
+                                    <td>否</td>
+                                    <td>是否包含标签</td>
+                                    <td>true</td>
+                                </tr>
+                                <tr>
+                                    <td>includeCategories</td>
+                                    <td>boolean</td>
+                                    <td>否</td>
+                                    <td>是否包含分类</td>
+                                    <td>true</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>详细说明：</p>
+                        <p>应用级令牌可用。返回字段：<code>id,title,url,description,viewCount,diggCount,commentCount,author,avatar,blogId,blogApp,dateAdded,dateUpdated,body,tags,categories</code>。<code>body</code> 为 HTML；<code>tags</code>/<code>categories</code> 为字符串数组；<code>dateAdded</code> 常为 <code>0001-01-01T00:00:00</code>（视为缺失），真实时间在 <code>dateUpdated</code>。</p>
+                    </div>
+                    <div class="api-one">
+                        <h3 id="v2-blogposts-my">分页获取我的博文列表</h3>
+                        <p>请求方式：GET</p>
+                        <p>请求地址：https://api.cnblogs.com/api/blog/v2/blogposts?pageIndex={pageIndex}&amp;pageSize={pageSize}</p>
+                        <p>详细说明：需<strong>用户级令牌</strong>（<code>authorization_code</code>）；应用级令牌实测返回 403 ProblemDetails <code>Forbidden</code>。返回字段以服务端实际响应为准，可参考示例工程 <code>samples/clients/csharp/SampleWebApp</code> 的 <code>BlogPost</code> 模型。</p>
+                        <p>旧版精华接口 <code>GET /api/blogposts/@picked</code> 实测应用级令牌下返回 HTTP 200 但响应体为空，建议使用 v2 <code>aggsites/sitehome</code> 或 <code>aggsites/headline</code>。</p>
                     </div><h1 id="t_api_doc">BlogPostComments</h1>
 
                     <div class="api-one">
@@ -3144,7 +3248,7 @@
                         </p>
                         <p>请求方式：GET</p>
                         <p>
-                            请求地址：https://api.cnblogs.com/api/news/{newsId}/[     {         &quot;commentID&quot;: 287365,         &quot;contentID&quot;: 528922,         &quot;commentContent&quot;: &quot;单纯想象一下就觉得很疯狂啊。&quot;,         &quot;userGuid&quot;: &quot;e14bccfd-3ed8-df11-ac81-842b2b196315&quot;,         &quot;userId&quot;: 168112,         &quot;userName&quot;: &quot;Firen&quot;,         &quot;faceUrl&quot;: &quot;https://pic.cnblogs.com/face/168112/20151104135814.png&quot;,         &quot;floor&quot;: 1,         &quot;dateAdded&quot;: &quot;2015-09-11T17:02:49.653&quot;,         &quot;agreeCount&quot;: 0,         &quot;antiCount&quot;: 0,         &quot;parentCommentID&quot;: 0,         &quot;parentComment&quot;: null     },     {         &quot;commentID&quot;: 287370,         &quot;contentID&quot;: 528922,         &quot;commentContent&quot;: &quot;霍金可以试一下&quot;,         &quot;userGuid&quot;: &quot;68a4f62b-cdfd-df11-ac81-842b2b196315&quot;,         &quot;userId&quot;: 224049,         &quot;userName&quot;: &quot
+                            请求地址：https://api.cnblogs.com/api/news/{newsId}/comments?pageIndex={pageIndex}&amp;pageSize={pageSize}
                         </p>
 
 
@@ -3193,6 +3297,7 @@
                         <p>
                             <div class="detail-info">
                                 <div><span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">根据新闻Id分页获取新闻列表</span></div>
+                                <div>线上实测字段为 PascalCase（如 <code>CommentID</code>、<code>CommentContent</code>）；旧文档中的 camelCase 字段名为历史写法，服务端同时兼容旧字段命名，客户端解析时建议两者兼容。无评论或不存在的新闻返回 <code>[]</code>。</div>
                             </div>
                         </p>
                         <p>返回示例：</p>
@@ -10949,7 +11054,7 @@
                 </p>
                 <p>请求方式：GET</p>
                 <p>
-                    请求地址：https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;pageIndex={pageIndex}&amp;startDate={startDate}&amp;endDate={endDate}&amp;viewTimesAtLeast={viewTimesAtLeast}
+                    请求地址：https://api.cnblogs.com/api/ZzkDocuments/{category}?keyWords={keyWords}&amp;pageIndex={pageIndex}&amp;startDate={startDate}&amp;endDate={endDate}&amp;viewTimesAtLeast={viewTimesAtLeast}&amp;includeAvatar={includeAvatar}
                 </p>
 
 
@@ -11013,12 +11118,20 @@
                             <td>搜索浏览次数在此以上的内容</td>
                             <td>10</td>
                         </tr>
+                        <tr>
+                            <td>includeAvatar</td>
+                            <td>boolean</td>
+                            <td>否</td>
+                            <td>是否返回作者头像，<code>true</code> 时返回头像地址，<code>false</code> 或不传时头像字段为 <code>null</code></td>
+                            <td>true</td>
+                        </tr>
                     </tbody>
                 </table>
                 <p>详细说明：</p>
                 <p>
                     <div class="detail-info">
                         <div><span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">查询结果:</span><div><span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">&nbsp;如果关键字为空,则返回 StatusCode:BadRequest400.&nbsp;</span></div><div><span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">如果搜索类别不支持,则返回 StatusCode:BadRequest400.&nbsp;</span></div><div><span style="color: rgb(51, 51, 51); font-family: &quot;Segoe UI Light&quot;, Frutiger, &quot;Frutiger Linotype&quot;, &quot;Dejavu Sans&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 14px;">如果查询结果为空,则返回StatusCode:Ok200.但HttpContent为空。</span></div></div>
+                        <div>说明：接口不支持/忽略 <code>pageSize</code>，响应无 <code>total</code>；各分类各页条数可能不稳定，翻页以返回数组是否为空判断。实测无结果返回 <code>[]</code>，<code>Uri</code> 末尾可能带空格；头像字段实测为 <code>Avatar</code>（不是 <code>AvatarUrl</code>）。</div>
                     </div>
                 </p>
                 <p>返回示例：</p>
@@ -11112,7 +11225,12 @@
                         </tr>
                         <tr>
                             <td>Id</td>
-                            <td></td>
+                            <td>内容id（字符串）</td>
+                            <th>string</th>
+                        </tr>
+                        <tr>
+                            <td>Avatar</td>
+                            <td>作者头像地址（<code>includeAvatar=true</code> 时有值，否则为 <code>null</code>）</td>
                             <th>string</th>
                         </tr>
                     </tbody>

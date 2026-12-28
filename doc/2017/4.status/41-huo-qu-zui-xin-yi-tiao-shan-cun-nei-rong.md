@@ -10,15 +10,8 @@
 |:---:|:---:|
 |Authorization|Bearer {token}|
 
+所需令牌：**用户级令牌**（`authorization_code`）。实测 2026-12-28 使用应用级令牌（`client_credentials`）调用返回 HTTP 403 ProblemDetails `Forbidden`；需用户级令牌复测，具体返回字段以服务端为准。
+
 返回参数说明：
 
-|参数名|描述|类型|
-|:---:|:---:|:---:|
-|Version||string|
-|Content||string|
-|StatusCode||string|
-|ReasonPhrase||string|
-|Headers||string|
-|RequestMessage||string|
-|IsSuccessStatusCode||string|
-
+> 应用级令牌下无法获取该接口响应，返回字段待使用用户级令牌复测确认。
