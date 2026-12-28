@@ -51,9 +51,24 @@ namespace Cnblogs.OpenAPI.Client.SampleConsoleApp
 
                 await GetBlogPosts(httpClient, "sitehome", "网站首页博文:");
                 await GetBlogPosts(httpClient, "headline", "编辑推荐博文:");
-                // 注意：mostliked / mostread 频道实测可能返回 500（服务端异常），失败时请检查响应状态码或降级到 sitehome / headline
-                await GetBlogPosts(httpClient, "mostliked", "博文推荐排行:");
-                await GetBlogPosts(httpClient, "mostread", "博文阅读排行:");
+                // 注意：mostliked / mostread 频道实测可能返回 500（服务端异常），示例中捕获异常并提示降级到 sitehome / headline
+                try
+                {
+                    await GetBlogPosts(httpClient, "mostliked", "博文推荐排行:");
+                }
+                catch (HttpRequestException ex)
+                {
+                    Console.WriteLine($"请求失败（该频道实测可能返回 500，可降级使用 sitehome / headline）：{ex.Message}");
+                }
+
+                try
+                {
+                    await GetBlogPosts(httpClient, "mostread", "博文阅读排行:");
+                }
+                catch (HttpRequestException ex)
+                {
+                    Console.WriteLine($"请求失败（该频道实测可能返回 500，可降级使用 sitehome / headline）：{ex.Message}");
+                }
                 await GetBlogPostByUrl(httpClient, "https://www.cnblogs.com/yinjia/p/24046717");
             }
         }
