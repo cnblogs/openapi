@@ -124,7 +124,7 @@ code参数值需要用户登陆才能获取到，请看获取授权码文档
 ```json
 {
     "access_token": "this is token string",
-    "expires_in": 586400,
+    "expires_in": 86400,
     "token_type": "Bearer",
     "refresh_token": "this is refresh token string"
 }
