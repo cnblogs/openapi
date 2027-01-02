@@ -10,6 +10,8 @@
 |:---:|:---:|
 |Authorization|Bearer {token}|
 
+所需令牌：**用户级令牌**（`authorization_code`）。写接口需用户登录上下文，应用级令牌下未验证（预计返回 403）。
+
 
 请求参数说明：
 
@@ -19,13 +21,4 @@
 
 返回参数说明：
 
-|参数名|描述|类型|
-|:---:|:---:|:---:|
-|Version||string|
-|Content||string|
-|StatusCode||string|
-|ReasonPhrase||string|
-|Headers||string|
-|RequestMessage||string|
-|IsSuccessStatusCode||string|
-
+> 写接口需用户级令牌，本轮未验证；返回结构以服务端实际响应为准。
