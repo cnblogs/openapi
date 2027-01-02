@@ -37,7 +37,7 @@ namespace Cnblogs.OpenAPI.Client.SampleConsoleApp
 
                 var request = new TokenRequest
                 {
-                    Address = "https://api.cnblogs.com/token",
+                    Address = "https://oauth.cnblogs.com/connect/token",
                     ClientId = clientId,
                     ClientSecret = clientSecret,
                     GrantType = "client_credentials"
@@ -50,9 +50,26 @@ namespace Cnblogs.OpenAPI.Client.SampleConsoleApp
                 httpClient.SetBearerToken(responseToken.AccessToken);
 
                 await GetBlogPosts(httpClient, "sitehome", "网站首页博文:");
-                await GetBlogPosts(httpClient, "sitehome", "编辑推荐博文:");
-                await GetBlogPosts(httpClient, "mostliked", "博文推荐排行:");
-                await GetBlogPosts(httpClient, "mostread", "博文阅读排行:");
+                await GetBlogPosts(httpClient, "headline", "编辑推荐博文:");
+                // 注意：mostliked / mostread 频道实测可能返回 500（服务端异常），示例中捕获异常并提示降级到 sitehome / headline
+                try
+                {
+                    await GetBlogPosts(httpClient, "mostliked", "博文推荐排行:");
+                }
+                catch (HttpRequestException ex)
+                {
+                    Console.WriteLine($"请求失败（该频道实测可能返回 500，可降级使用 sitehome / headline）：{ex.Message}");
+                }
+
+                try
+                {
+                    await GetBlogPosts(httpClient, "mostread", "博文阅读排行:");
+                }
+                catch (HttpRequestException ex)
+                {
+                    Console.WriteLine($"请求失败（该频道实测可能返回 500，可降级使用 sitehome / headline）：{ex.Message}");
+                }
+                await GetBlogPostByUrl(httpClient, "https://www.cnblogs.com/yinjia/p/24046717");
             }
         }
 
@@ -61,6 +78,14 @@ namespace Cnblogs.OpenAPI.Client.SampleConsoleApp
             var urlPath = $"/api/blog/v2/blogposts/aggsites/{aggSiteName}?pageIndex=1&pageSize=1";
             Console.WriteLine();
             Console.WriteLine(listTitle);
+            Console.WriteLine(await httpClient.GetStringAsync(urlPath));
+        }
+
+        private static async Task GetBlogPostByUrl(HttpClient httpClient, string url)
+        {
+            var urlPath = $"/api/blog/v2/blogposts/url/{Uri.EscapeDataString(url)}?includeTags=true&includeCategories=true";
+            Console.WriteLine();
+            Console.WriteLine("博文详情（by-url）:");
             Console.WriteLine(await httpClient.GetStringAsync(urlPath));
         }
     }
