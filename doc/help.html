@@ -40,7 +40,12 @@
                     <ul class="nav list-group bs_list_group">
 
                         <li>
-                            <span>Token</span>
+                            <span>说明</span>
+                            <ul class="nav list-group">
+                                <li>
+                                    <a href="#permissions">权限与令牌类型</a>
+                                </li>
+                            </ul><span>Token</span>
                             <ul class="nav list-group">
 
                                 <li>
@@ -394,6 +399,40 @@
             <div class="col-md-9 docs_main">
                 <div class="block-doc-one">
 
+                    <h1 id="permissions">权限与令牌类型</h1>
+                    <div class="api-one">
+                        <p>以下说明基于 2026-12-28 对公共只读接口的有限实测整理，具体权限以服务端实际返回为准。</p>
+                        <p>OpenAPI 使用 OAuth 2.0，令牌分为两类：</p>
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>令牌类型</th>
+                                    <th>获取方式</th>
+                                    <th>适用场景</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>应用级令牌</td>
+                                    <td><code>client_credentials</code>（<code>POST https://oauth.cnblogs.com/connect/token</code>，scope 示例 <code>CnBlogsApi</code>）</td>
+                                    <td>无用户上下文的公共只读接口</td>
+                                </tr>
+                                <tr>
+                                    <td>用户级令牌</td>
+                                    <td><code>authorization_code</code>（用户登录授权后换取，见 2.1/2.2）</td>
+                                    <td>需要当前登录用户上下文的接口和所有写接口</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>实测边界（应用级令牌）：</p>
+                        <ul>
+                            <li>可用：公共只读 GET 接口，例如首页/新闻/知识库列表与正文、新闻/博文评论列表、找找看（Zzk）、闪存 <code>@all</code>、博问列表/详情/回答等。</li>
+                            <li>需要用户级令牌（应用级令牌下返回 403、500 或为空）：<code>GET /api/users</code>、<code>GET /api/blog/v2/blogposts</code>（我的博文）、<code>/api/Bookmarks*</code>、闪存 <code>@my</code>/<code>@following</code>（实测 500）、闪存 <code>recent</code>/<code>{id}</code>（实测 403），以及所有发布/修改/删除类写接口。</li>
+                            <li>其他实测异常：<code>GET /api/blog/v2/blogposts/aggsites/mostread</code> 与 <code>mostliked</code> 应用级令牌下返回 500；<code>GET /api/blogposts/@picked</code> 返回 HTTP 200 但响应体为空。</li>
+                            <li>写接口本轮未用用户级令牌验证，具体返回以服务端为准。</li>
+                        </ul>
+                    </div>
+
                     <h1 id="t_api_doc">Token</h1>
 
                     <div class="api-one">
@@ -501,7 +540,7 @@
                             <a target="_blank" href="http://apizza.cc/console/project/932c185c44afdc5d5dcbba2f21ecadb8/browse?api=e342fa1ac6ccd275bd0fa12b20771a7b" class="label label-warning">在线测试</a>
                             <a target="_blank" href="http://apizza.cc/console/project/932c185c44afdc5d5dcbba2f21ecadb8/browse?api=e342fa1ac6ccd275bd0fa12b20771a7b" class="label label-warning">在线浏览</a>
                         </p>
-                        <p>请求方式：POST</p>
+                        <p>请求方式：GET</p>
                         <p>
                             请求地址：https://oauth.cnblogs.com/connect/authorize
                         </p>
@@ -550,7 +589,7 @@
                                     <td>redirect_uri</td>
                                     <td>string</td>
                                     <td>是</td>
-                                    <td>默认回调地址(可以联系管理员修改)</td>
+                                    <td>默认回调地址(可以联系管理员修改，需与客户端登记的一致)</td>
                                     <td>https://oauth.cnblogs.com/auth/callback</td>
                                 </tr>
                                 <tr>
@@ -567,12 +606,19 @@
                                     <td>随机字符串（自己创建）</td>
                                     <td>cnblogs.com</td>
                                 </tr>
+                                <tr>
+                                    <td>response_mode</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>响应模式，推荐 <code>form_post</code>；不传时默认以 URL fragment 返回</td>
+                                    <td>form_post</td>
+                                </tr>
                             </tbody>
                         </table>
                         <p>详细说明：</p>
                         <p>
                             <div class="detail-info">
-                                <div>1.在浏览器中请求该地址，会引导用户到博客园的登录页面。<div>2.登录成功后,重定向到https://oauth.cnblogs.com/auth/callback（默认回调页面）并带上code参数。</div><div>3.截取Url中的code换取token,详情请见(2.2 Authorization_code授权)</div></div>
+                                <div>1.在浏览器中以 GET 方式请求该地址，会引导用户到博客园的登录页面。客户端需启用 <code>authorization_code</code> 授权类型，且 <code>redirect_uri</code> 需与登记的回调地址一致，否则可能返回 <code>Invalid grant type for client</code> / <code>unauthorized_client</code> 等错误（以服务端返回为准）。<div>2.推荐使用 <code>response_type=code id_token</code> + <code>response_mode=form_post</code>，登录成功后服务端向 <code>redirect_uri</code> 发起 POST 表单提交，表单中包含 <code>code</code>、<code>id_token</code>、<code>scope</code>、<code>state</code> 等参数；不传 <code>response_mode</code> 时默认重定向到回调地址并带上 <code>#code=...</code> fragment。</div><div>3.截取回调中的 <code>code</code> 换取 token，详情请见(2.2 Authorization_code授权)。完整示例见 <code>samples/clients/csharp/SampleWebApp</code>。</div></div>
                             </div>
                         </p>
 
@@ -665,7 +711,7 @@
                                     <td>redirect_uri</td>
                                     <td>string</td>
                                     <td>是</td>
-                                    <td>回调地址(默认)</td>
+                                    <td>回调地址(默认，需与获取授权码时一致)</td>
                                     <td>https://oauth.cnblogs.com/auth/callback</td>
                                 </tr>
                             </tbody>
@@ -681,7 +727,7 @@
                             <pre>
                             <code class="json hljs">{
     &quot;access_token&quot;: &quot;this is token string&quot;,
-    &quot;expires_in&quot;: 586400,
+    &quot;expires_in&quot;: 86400,
     &quot;token_type&quot;: &quot;Bearer&quot;,
     &quot;refresh_token&quot;: &quot;this is refresh token string&quot;
 }</code>

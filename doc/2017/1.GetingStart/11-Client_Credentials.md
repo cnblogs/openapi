@@ -14,14 +14,14 @@
 | 参数名 | 类型 | 说明 | 示例 |
 | :---: | :---: | :---: | :---: |
 | client\_id | string | 授权Id | BDB525D7-13C9-440E-AF03-6ADF87ACC8D6 |
-| client\_secret | string | 授权秘钥 | fcppsSlXNqtoWMnQMKYduT49E5I6rAaxfXAHotTQjibXedaJ92sTCUrJEdFYYrnOS |
+| client\_secret | string | 授权秘钥 | your_client_secret |
 | grant\_type | string | 授权方案 | client\_credentials |
 
 返回示例:
 
 ```
 {
-    "access_token": "cppsSlXNqtoWMnQMKYduT49E5I6rAaxfXAHotTQjibXedaJ92sTCUrJEdFYYrn",
+    "access_token": "eyJhbGciOiJSUzI1NiIs...",
     "expires_in": 86400,
     "token_type": "Bearer"
 }

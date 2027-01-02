@@ -2,6 +2,23 @@
 
 # OpenAPI文档
 
+## 权限与令牌类型
+
+> 以下说明基于 2026-12-28 对公共只读接口的有限实测整理，具体权限以服务端实际返回为准。
+
+OpenAPI 使用 OAuth 2.0，令牌分为两类：
+
+| 令牌类型 | 获取方式 | 适用场景 |
+|---|---|---|
+| 应用级令牌 | `client_credentials`（`POST https://oauth.cnblogs.com/connect/token`，scope 示例 `CnBlogsApi`） | 无用户上下文的公共只读接口 |
+| 用户级令牌 | `authorization_code`（用户登录授权后换取，见 2.1/2.2） | 需要当前登录用户上下文的接口和所有写接口 |
+
+实测边界（应用级令牌）：
+
+- 可用：公共只读 GET 接口，例如首页/新闻/知识库列表与正文、新闻/博文评论列表、找找看（Zzk）、闪存 `@all`、博问列表/详情/回答等。
+- 需要用户级令牌（应用级令牌下返回 403、500 或为空）：`GET /api/users`、`GET /api/blog/v2/blogposts`（我的博文）、`/api/Bookmarks*`、闪存 `@my`/`@following`（实测 500）、闪存 `recent`/`{id}`（实测 403），以及所有发布/修改/删除类写接口。
+- 其他实测异常：`GET /api/blog/v2/blogposts/aggsites/mostread` 与 `mostliked` 应用级令牌下返回 500；`GET /api/blogposts/@picked` 返回 HTTP 200 但响应体为空。
+- 写接口本轮未用用户级令牌验证，具体返回以服务端为准。
 
 ## Token
 
@@ -51,7 +68,7 @@ client_credentials 授权方式获取 token
 |`token_type`|string|令牌类型|
 #### 2.1 获取授权码 (需在浏览器中操作)
 ```
-POST https://oauth.cnblogs.com/connect/authorize
+GET https://oauth.cnblogs.com/connect/authorize
 ```
 
 >Query
@@ -61,15 +78,16 @@ POST https://oauth.cnblogs.com/connect/authorize
 |`client_id`|string|1|申请的client_id|your client_id|
 |`scope`|string|1|申请的权限范围|openid profile CnBlogsApi offline_access|
 |`response_type`|string|1|响应类型|code id_token|
-|`redirect_uri`|string|1|默认回调地址(可以联系管理员修改)|https://oauth.cnblogs.com/auth/callback|
+|`redirect_uri`|string|1|默认回调地址(可以联系管理员修改，需与客户端登记的一致)|https://oauth.cnblogs.com/auth/callback|
 |`state`|string|1|可以指定任意值(必填)|cnblogs.com|
 |`nonce`|string|1|随机字符串（自己创建）|cnblogs.com|
+|`response_mode`|string|0|响应模式，推荐 `form_post`；不传时默认以 URL fragment 返回|form_post|
 
 
 
 > 详细说明
     
-1.在浏览器中请求该地址，会引导用户到博客园的登录页面。<div>2.登录成功后,重定向到 <span style="font-style: italic;">https://oauth.cnblogs.com/auth/callback</span>（默认回调页面）并带上code参数。</div><div>3.截取Url中的code换取token,详情请见(2.2 Authorization_code授权)</div>
+1.在浏览器中以 GET 方式请求该地址，会引导用户到博客园的登录页面。客户端需启用 `authorization_code` 授权类型，且 `redirect_uri` 需与登记的回调地址一致，否则可能返回 `Invalid grant type for client` / `unauthorized_client` 等错误（以服务端返回为准）。<div>2.推荐使用 `response_type=code id_token` + `response_mode=form_post`，登录成功后服务端向 `redirect_uri` 发起 POST 表单提交，表单中包含 `code`、`id_token`、`scope`、`state` 等参数；不传 `response_mode` 时默认重定向到回调地址并带上 `#code=...` fragment。</div><div>3.截取回调中的 `code` 换取 token，详情请见(2.2 Authorization_code授权)。完整示例见 `samples/clients/csharp/SampleWebApp`。</div>
 
 
 #### 2.2 Authorization_Code授权
@@ -93,9 +111,9 @@ POST https://oauth.cnblogs.com/connect/token
 |---------|-------|-------------|-------|--|
 |`client_id`|string|1|授权ID|client_id|
 |`client_secret`|string|1|密钥|client_secret|
-|`grant_type`|string|1|授权模式|password|
+|`grant_type`|string|1|授权模式|authorization_code|
 |`code`|string|1|授权码|code|
-|`redirect_uri`|string|1|回调地址(默认)|https://oauth.cnblogs.com/auth/callback|
+|`redirect_uri`|string|1|回调地址(默认，需与获取授权码时一致)|https://oauth.cnblogs.com/auth/callback|
 
 > 详细说明
     
@@ -106,7 +124,7 @@ code参数值需要用户登陆才能获取到，请看获取授权码文档
 ```json
 {
     "access_token": "this is token string",
-    "expires_in": 586400,
+    "expires_in": 86400,
     "token_type": "Bearer",
     "refresh_token": "this is refresh token string"
 }
